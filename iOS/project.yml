@@ -1,0 +1,75 @@
+name: Waterlinelog
+options:
+  bundleIdPrefix: com.shimondeitel.waterlinelog
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: "W7Q885Q59C"
+    CODE_SIGN_STYLE: Automatic
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+targets:
+  Waterlinelog:
+    type: application
+    platform: iOS
+    sources:
+      - path: Waterlinelog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.waterlinelog
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: Waterlinelog/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: "YES"
+        GENERATE_INFOPLIST_FILE: "NO"
+  WaterlinelogTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: WaterlinelogTests
+      - path: Waterlinelog.storekit
+    dependencies:
+      - target: Waterlinelog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.waterlinelog.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+  WaterlinelogUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: WaterlinelogUITests
+    dependencies:
+      - target: Waterlinelog
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.waterlinelog.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  Waterlinelog:
+    build:
+      targets:
+        Waterlinelog: all
+        WaterlinelogTests: [test]
+        WaterlinelogUITests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Waterlinelog.storekit
+    test:
+      config: Debug
+      storeKitConfiguration: Waterlinelog.storekit
+      targets:
+        - WaterlinelogTests
+        - WaterlinelogUITests
+    archive:
+      config: Release
